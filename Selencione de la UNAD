@@ -1,0 +1,87 @@
+#-----------------------------------------------------------------------------------------------------------------
+# Tema: Evaluación Final POA
+
+# Universidad Nacional abierta y a distancia-(UNAD)
+
+# Nombre del estudiante : [Aaron Alexander Barreto Cudris]
+#
+#Centro: Banco( magdalena)
+
+# Cedula:1082860991
+
+# Sexo: Masculino 
+
+# Edad: 22 años
+
+# Docente/Tutor:Flor de María Hernández Pérez
+
+# Grupo: [213022_135]
+  
+# Programa: Fundamentos de programción
+
+# Código Fuente : Se presenta a continuación
+
+#  Año:    6 de diciembre de 2026
+
+#------------------------------------------------------------------------------------------------------------------
+
+
+# ------------------------------------------------------------------------------------------------------------------
+
+#Problema 1:
+#Una matriz almacena datos correspondientes a sesiones de clientes en
+#una plataforma digital, con el siguiente formato por fila:
+#[ID del Cliente, Duración de la sesión (en segundos), Número de clics]
+#Se requiere desarrollar una herramienta que permita evaluar el nivel de
+#compromiso de cada sesión.
+#Requisitos de desarrollo
+#• Datos iniciales:
+#Crear una matriz con al menos 5 sesiones.
+#• Módulos:
+#Implementar una función que calcule la clasificación de
+#compromiso de una sesión a partir de su duración y número de clics.
+#• Lógica de negocio:
+#o Clasificar como “Alto” si:
+#▪ Duración > 180 segundos y
+#2
+#▪ Clics > 8
+#o Clasificar como “Bajo” si:
+#▪ Duración < 60 segundos o
+#▪ Clics < 3
+#o Clasificar como “Medio” en cualquier otro caso.
+#• Salida:
+#Mostrar un informe que liste el ID del cliente y su clasificación
+#final de compromiso.
+
+
+
+def clasificar_compromiso(duracion, clics):
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio" 
+
+def main():
+    # Aqui se crea la matriz con las sesiones de clientes
+    sesiones = [
+        [1, 150, 10],
+        [2, 40, 2],
+        [3, 120, 5],
+        [4, 250, 15],
+        [5, 80, 4]
+    ]
+    total_sesiones = len(sesiones)
+
+    # Se genera el informe de compromiso
+    print("Informe de Compromiso de Sesiones:")
+    for sesion in sesiones:
+        salida = clasificar_compromiso(sesion[1], sesion[2])
+        print(f"ID del Cliente: {sesion[0]}, Clasificación de Compromiso: {salida}")
+    print(f"Total de sesiones evaluadas: {total_sesiones}")
+
+if __name__ == "__main__":
+    main()
+
+        
